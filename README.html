@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rota Viewer - Help</title>
+  <style>
+    body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:28px;max-width:860px;line-height:1.5}
+    code,pre{background:#f4f4f4;padding:2px 6px;border-radius:6px}
+    pre{padding:12px;overflow:auto}
+    h1,h2{line-height:1.2}
+  </style>
+</head>
+<body>
+  <h1>Rota Viewer - Help</h1>
+  <p>This page mirrors README.md in a browser-friendly format.</p>
+  <h2>How to use (monthly)</h2>
+  <ol>
+    <li>Open the rota in Excel.</li>
+    <li>Export to CSV: <strong>File → Save As → CSV</strong> (or <strong>Export → CSV</strong>).</li>
+    <li>Open the app.</li>
+    <li>Choose month + year.</li>
+    <li>Upload the CSV.</li>
+    <li>Pick your name.</li>
+  </ol>
+
+  <h2>Important: export the rota grid</h2>
+  <p>If your rota sheet has extra headers/spacing, the CSV can get messy.</p>
+  <p><strong>Best practice:</strong> Copy the rota grid into a clean sheet (e.g. <code>Export</code>) with:</p>
+  <ul>
+    <li>First column = names</li>
+    <li>Top row = dates</li>
+    <li>Body cells = shift codes / times</li>
+  </ul>
+
+  <h2>Working / off rules</h2>
+  <p>Default OFF codes:</p>
+  <pre>off, hol, holiday, toil, s, sick</pre>
+  <p>You can change these in the app.</p>
+
+  <h2>Deploy to GitHub Pages</h2>
+  <ol>
+    <li>Create a repo (e.g. <code>rota-viewer</code>)</li>
+    <li>Upload all files</li>
+    <li>Settings → Pages → Deploy from branch → main / root</li>
+  </ol>
+</body>
+</html>
