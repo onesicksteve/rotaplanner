@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rota Viewer</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="logo">RV</div>
+      <div>
+        <div class="title">Rota Viewer</div>
+        <div class="subtitle">Upload a CSV export of your rota. Get a clean calendar + “who I’m with”.</div>
+      </div>
+    </div>
+    <div class="actions">
+      <a class="btn secondary" href="README.html" target="_blank" rel="noopener">Help</a>
+      <a class="btn secondary" href="data/sample-rota.csv" download>Sample CSV</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1) Upload</h2>
+      <div class="grid2">
+        <div>
+          <label class="label">CSV file</label>
+          <input id="fileInput" type="file" accept=".csv,text/csv" />
+          <div class="hint">Tip: In Excel, use <span class="kbd">File → Save As → CSV</span> or <span class="kbd">Export → CSV</span>. UK Excel sometimes exports with semicolons — the app auto-detects this.</div>
+        </div>
+        <div class="row">
+          <div>
+            <label class="label">Month</label>
+            <select id="monthSelect"></select>
+          </div>
+          <div>
+            <label class="label">Year</label>
+            <input id="yearInput" type="number" min="2000" max="2100" />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div>
+          <label class="label">Your name (row label)</label>
+          <select id="nameSelect" disabled></select>
+          <div class="hint">Loaded from the first column of the CSV.</div>
+        </div>
+        <div>
+          <label class="label">What counts as “OFF”?</label>
+          <input id="offCodes" type="text" value="off,hol,holiday,toil,s,sick" />
+          <div class="hint">Comma-separated. Case-insensitive.</div>
+        </div>
+        <div>
+          <label class="label">Ignore codes</label>
+          <input id="ignoreCodes" type="text" value="" placeholder="e.g. mtg, fm, trn" />
+          <div class="hint">These don’t count as working.</div>
+        </div>
+      </div>
+
+      <div class="row right">
+        <button id="parseBtn" class="btn" disabled>Parse rota</button>
+      </div>
+
+      <div id="status" class="status"></div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <section class="card">
+        <div class="row between">
+          <h2>2) Your month</h2>
+          <div class="row">
+            <button id="todayBtn" class="btn secondary">Jump to next shift</button>
+            <button id="exportBtn" class="btn secondary">Export summary (CSV)</button>
+          </div>
+        </div>
+        <div id="summary" class="summary"></div>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <h2>Calendar</h2>
+          <div class="row">
+            <label class="label inline">Filter</label>
+            <select id="filterSelect">
+              <option value="all">All days</option>
+              <option value="in">Only days you work</option>
+              <option value="off">Only days off</option>
+            </select>
+          </div>
+        </div>
+        <div id="calendar" class="calendar"></div>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <h2>Day list</h2>
+          <div class="row">
+            <input id="searchInput" class="search" type="search" placeholder="Search: name, date, code…" />
+          </div>
+        </div>
+        <div id="dayList" class="daylist"></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Made for GitHub Pages. Runs locally in your browser. No data leaves your device.</div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
